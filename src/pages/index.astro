@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nepal Ideas · Ideas from Nepal, made for Nepal</title>
+<title>Nepal Ideas · Imagine. Build. Scale.</title>
+<meta name="description" content="Nepal Ideas is a technology and product company. Imagine. Build. Scale. Ideas engineered for impact. Our first product is AdMitra, the Nepali AI voice agent for school admissions.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/nepalideas-logo-final.png">
-<meta name="description" content="Nepal Ideas is a product company in Kathmandu, building software in Nepali first. Our product AdMitra is the Nepali AI voice agent for school admissions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,900&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--crimson));z-index:60}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--crimson));z-index:60}
+.demobar{background:#fff3d6;border-bottom:1px dashed var(--bronze);color:#5c4a16;font-size:.88rem;line-height:1.5;padding:10px 24px;text-align:center}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
 .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav-in{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -34,307 +35,158 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Noto
 .links a.btn.crimson{color:#fff}
 .btn.ghostbtn{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:820px){.links a:not(.btn){display:none}}
-.wm{position:relative;display:inline-block;line-height:1;white-space:nowrap;color:var(--ink);font-size:30px}
-.wm .np{font-family:'Noto Sans Devanagari',sans-serif;font-weight:800;font-size:.94em}
-.wm .en{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.035em;position:relative}
-.wm .en .bar{position:absolute;left:-.10em;right:-.04em;top:.274em;height:.111em;background:currentColor;z-index:2}
-.i-wrap{position:relative;display:inline-block;margin:0 .085em 0 .055em}
-.i-stem{display:block;width:.105em;height:.52em;background:currentColor}
-.i-dot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .29em);width:.155em;height:.155em;background:var(--crimson);z-index:3}
-.wm.inv{color:var(--paper)} .wm.lg{font-size:54px}
 .logoimg{height:38px;width:auto;display:block}
-.logoimg.inv{height:62px}
+.logoimg.inv{height:58px}
 .hero{padding:28px 0 8px}
 .overline{margin:46px 0 10px;color:var(--crimson);font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
-h1{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:900;font-size:clamp(2.9rem,8.5vw,5.6rem);line-height:.98;letter-spacing:-.015em;margin:0}
-h1 em{font-style:italic;color:var(--blue)}
-.lede{font-size:clamp(1.02rem,2.2vw,1.25rem);line-height:1.6;color:var(--muted);max-width:58ch;margin:20px 0 0}
+h1{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:900;font-size:clamp(2.9rem,8.5vw,5.4rem);line-height:1.0;letter-spacing:-.015em;margin:0}
+h1 .b{color:var(--blue)} h1 .s{font-style:italic;color:var(--crimson)}
+.subhead{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(1.4rem,3.4vw,2rem);margin:18px 0 0;color:var(--ink)}
+.lede{font-size:clamp(1.02rem,2.2vw,1.22rem);line-height:1.65;color:var(--muted);max-width:62ch;margin:16px 0 0}
 .lede strong{color:var(--ink)}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .cta-row .btn{padding:13px 24px;font-size:.98rem}
-.stats{display:flex;gap:10px;align-items:baseline;margin-top:26px;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
-.stats strong{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--ink)}
+.heroline{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin-top:34px;transform-origin:left;animation:draw 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 section{padding:52px 0 6px}
 .kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 h2{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);margin:6px 0 8px;line-height:1.12}
 h2 em{font-style:italic;color:var(--blue)}
-.sec-head p{color:var(--muted);line-height:1.6;max-width:62ch;margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;position:relative;overflow:hidden;margin-top:18px}
+.sec-head p{color:var(--muted);line-height:1.65;max-width:64ch;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;position:relative;overflow:hidden}
 .card .ghost{position:absolute;top:2px;right:14px;font-family:'Fraunces',serif;font-weight:900;font-size:4.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--line);pointer-events:none;user-select:none}
 .card h3{font-family:'Fraunces',serif;font-size:1.35rem;margin:0 0 8px}
-.card p,.card li{color:var(--muted);line-height:1.65;font-size:.97rem}
-.card ul{margin:8px 0 0;padding-left:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}}
+.card p{color:var(--muted);line-height:1.65;font-size:.97rem;margin:0}
 .tag{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
-.rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin:22px 0}
-.darkcard{background:var(--ink);color:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;margin-top:18px;position:relative;overflow:hidden}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.darkcard{background:var(--ink);color:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 32px;margin-top:18px;position:relative;overflow:hidden}
 .darkcard .tag{color:#9a8d7a}
-.darkcard p{color:#cfc5ae;line-height:1.65}
-.prodmark{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1}
-.prodmark .mitra{color:#7ea2e8;font-style:italic}
-.pstats{display:flex;gap:22px;flex-wrap:wrap;margin:18px 0 4px}
-.pstats span{color:#cfc5ae;font-size:.92rem}
-.pstats strong{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--paper);display:block}
+.prodmark{font-family:'Fraunces',serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;line-height:1}
+.prodmark span{color:var(--crimson);font-style:italic}
+.darkcard p{color:#cfc5ae;line-height:1.65;max-width:60ch}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:20px}
+.stats .st strong{font-family:'Fraunces',serif;font-size:1.5rem;display:block;color:var(--paper)}
+.stats .st span{color:#9a8d7a;font-size:.9rem}
 .timeline{position:relative;padding:10px 0 0;margin-top:10px}
 .timeline::before{content:'';position:absolute;top:0;bottom:0;left:19px;width:2px;background:var(--rail)}
 .event{position:relative;padding:12px 0 12px 52px}
 .event .dot{position:absolute;left:12px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3.5px solid var(--era,#888);z-index:2}
 .event .card{margin-top:0}
 .dates{font-size:.84rem;font-weight:600;letter-spacing:.02em}
+.closing{background:var(--ink);color:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 32px;margin-top:18px}
+.closing h3{font-family:'Fraunces',serif;font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px}
+.closing h3 em{font-style:italic;color:#e8b4bc}
+.closing p{color:#cfc5ae;line-height:1.65;max-width:58ch}
 footer{margin-top:80px;padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.7}
 footer a{color:var(--blue);font-weight:600;text-decoration:none}
-.designnote{background:#fff3d6;border:1px dashed var(--bronze);border-radius:14px;padding:14px 18px;color:#5c4a16;font-size:.9rem;line-height:1.55;margin-top:26px}
-
-/* motion */
-#progress{width:0}
-.heroline{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin-top:30px;transform-origin:left;animation:draw 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero h1,.hero .lede,.hero .overline{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.hero .lede{animation-delay:.15s}.hero h1{animation-delay:.05s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin:22px 0}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-.card{transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-3px)}
-.player{border-top:1px solid #38312a;margin-top:26px;padding-top:22px}
-.playrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.playbtn{background:var(--crimson);color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:600;font-size:.92rem;cursor:pointer}
-.playbtn:hover{filter:brightness(1.1)}
-.clock{font-family:'Fraunces',serif;font-size:1.15rem;color:#cfc5ae;min-width:52px}
-.wave{display:flex;gap:4px;align-items:center;height:30px}
-.wave i{display:block;width:4px;border-radius:2px;background:linear-gradient(180deg,#7ea2e8,var(--crimson));height:8px}
-.wave.live i{animation:wv 0.9s ease-in-out infinite}
-.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(4n){animation-delay:.3s}.wave i:nth-child(5n){animation-delay:.45s}
-@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
-.transcript{margin-top:18px;display:grid;gap:10px}
-.msg{max-width:88%;padding:11px 15px;border-radius:14px;line-height:1.55;font-size:.94rem;opacity:0;transform:translateY(10px);transition:opacity .45s ease,transform .45s ease}
-.msg.show{opacity:1;transform:none}
-.msg.agent{background:#2a241d;color:#f3ecdd;border-bottom-left-radius:4px}
-.msg.caller{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
-.msg small{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
-.saved{display:none;align-items:center;gap:9px;margin-top:14px;font-size:.9rem;color:#cfc5ae}
-.saved.show{display:flex}
-.saved .dotg{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(14,122,95,.25)}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
-/* 3D tilt prototype, AdMitra card only */
-section#admitra{perspective:1400px}
-#admitra .darkcard{overflow:visible;transform-style:preserve-3d;will-change:transform}
-#admitra .darkcard.tilting{transition:transform .12s ease-out,opacity .6s ease}
-#admitra .darkcard::after{content:'';position:absolute;inset:0;border-radius:var(--radius);pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,253,248,.14),transparent 65%);
-  opacity:0;transition:opacity .3s}
-#admitra .darkcard:hover::after{opacity:1}
-#admitra .z-deep{transform:translateZ(48px)}
-#admitra .z-mid{transform:translateZ(30px)}
-#admitra .z-soft{transform:translateZ(18px)}
-.tilthint{margin-top:18px;font-size:.8rem;color:#8d8271}
-
-
-
-/* script flip with flag flow: the first Nepal in the headline */
-.flipword{position:relative;display:inline-block;min-width:5.6ch;height:1.12em;vertical-align:bottom;font-style:italic}
-.flipword span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transform:translateY(12px) rotate(1.5deg);
-  transition:opacity .55s ease,transform .55s ease;
-  background:linear-gradient(90deg,var(--blue),var(--crimson),#7a0c20,var(--blue));background-size:280% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flowmove 6s linear infinite}
-.flipword span.on{opacity:1;transform:none}
-.flipword .np{font-family:'Noto Sans Devanagari',sans-serif;font-style:normal;font-weight:800}
-@keyframes flowmove{to{background-position:280% 0}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.heroline{animation:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
-
 <nav class="nav"><div class="nav-in">
   <img class="logoimg" src="/nepalideas-logo-final.png" alt="nepalideas">
   <div class="links">
-    <a href="#do">What we do</a><a href="#admitra">Our product</a><a href="#about">About</a>
+    <a href="#about">About</a><a href="#do">What we do</a><a href="#admitra">Our product</a><a href="#approach">Approach</a>
     <a class="btn crimson" href="#contact">Talk to us</a>
   </div>
 </div></nav>
 
 <div class="wrap">
 <header class="hero">
-  <p class="overline">Nepal Ideas Pvt. Ltd. · Kathmandu · नेपालबाट, नेपालका लागि</p>
-  <h1>Ideas from <em class="flipword" id="flipWord"><span class="on">Nepal,</span><span class="np">नेपाल,</span></em><br>made for Nepal.</h1>
-  <p class="lede"><strong>nepalideas</strong> is a product company in Kathmandu. We build our software here, in Nepali first, for how people here actually live, learn, and talk.</p>
+  <p class="overline">Nepal Ideas · A Technology and Product Company</p>
+  <h1>Imagine. <span class="b">Build.</span> <span class="s">Scale.</span></h1>
+  <p class="subhead">Ideas engineered for impact.</p>
+  <p class="lede">We bring together artificial intelligence, software engineering, and ambitious thinking to build intelligent products that solve real problems. From AI integration and automation to purpose-built digital products, we turn complex challenges into practical technology.</p>
   <div class="cta-row">
-    <a class="btn crimson" href="#admitra">Meet our product, AdMitra</a>
-    <a class="btn ghostbtn" href="#about">About the company</a>
+    <a class="btn crimson" href="#admitra">Explore our products</a>
+    <a class="btn ghostbtn" href="#contact">Talk to us</a>
   </div>
-  <div class="heroline" aria-hidden="true"></div>
+  <div class="heroline"></div>
 </header>
 
+<section id="about" class="reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--crimson)">About Nepal Ideas</div>
+  <h2>We question the ordinary. We engineer <em>the possible.</em></h2>
+  <p>Nepal Ideas is a technology and product company building intelligent solutions for real-world challenges. We combine AI, engineering, and creative problem-solving to imagine what could be better, build it, and design it to scale.</p></div>
+</section>
 
-<section id="do">
-  <div class="sec-head"><div class="kicker" style="color:var(--crimson)">What We Do</div>
-  <h2>We build software in <em>Kathmandu.</em></h2>
-  <p>A small team, working on our own products.</p></div>
-  <div class="grid3">
-    <div class="card"><span class="ghost">1</span><div class="tag" style="color:var(--blue)">Products</div><h3>We build our own software</h3><p>We design it, build it, and answer the phone when something breaks. All in house.</p></div>
-    <div class="card"><span class="ghost">2</span><div class="tag" style="color:var(--crimson)">Products</div><h3>We don't just build software. We build good products.</h3><p>Features are easy to ship. A good product is not. We design carefully, build properly, and polish until it feels right to the people using it.</p></div>
-    <div class="card"><span class="ghost">3</span><div class="tag" style="color:var(--green)">Right now</div><h3>Mostly, AdMitra</h3><p>Our time goes to one product: a voice agent that answers school admission calls in Nepali. We are piloting it with schools now.</p></div>
+<section id="global" class="reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--blue)">A Global Perspective</div>
+  <h2>Built with a global outlook. Designed for <em>real-world needs.</em></h2>
+  <p>We study how leading teams worldwide build and scale technology, then adapt what works to the businesses and markets we serve.</p></div>
+</section>
+
+<section id="do" class="reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--bronze)">Our Capabilities</div>
+  <h2>Technology that moves ideas <em>forward.</em></h2></div>
+  <div class="grid2">
+    <div class="card"><span class="ghost">1</span><div class="tag" style="color:var(--blue)">Applied AI</div><h3>Applied Artificial Intelligence</h3><p>AI integrated into operations, systems, and workflows, solving problems traditional software cannot.</p></div>
+    <div class="card"><span class="ghost">2</span><div class="tag" style="color:var(--crimson)">Automation</div><h3>Intelligent Automation</h3><p>AI-powered voice assistants, conversational systems, and automated workflows that help businesses run more efficiently.</p></div>
+    <div class="card"><span class="ghost">3</span><div class="tag" style="color:var(--bronze)">Products</div><h3>Software and Product Development</h3><p>Ideas turned into practical digital products through thoughtful engineering and user-focused design.</p></div>
+    <div class="card"><span class="ghost">4</span><div class="tag" style="color:var(--violet)">Integration</div><h3>AI Integration and Engineering</h3><p>Intelligent technology connected to your existing systems, making operations more capable and adaptable.</p></div>
   </div>
 </section>
 
-<section id="admitra">
-  <div class="sec-head"><div class="kicker" style="color:var(--blue)">Our Product</div>
-  <h2>One product, in the <em>spotlight.</em></h2>
-  <p>This is the highlight, not the whole site. AdMitra has its own page for the full story. Here is the short version.</p></div>
-
+<section id="admitra" class="reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--crimson)">Our Product</div>
+  <h2>Introducing <em>AdMitra.</em></h2>
+  <p>The first product from Nepal Ideas.</p></div>
   <div class="darkcard">
-    <div class="tag">Our product · For schools</div>
-    <div class="prodmark z-deep">Ad<span class="mitra">Mitra</span></div>
-    <p class="z-soft" style="max-width:58ch;margin-top:14px">AdMitra, a product from Nepal Ideas, is a Nepali AI voice agent for school admissions. When a school's staff cannot pick up, AdMitra answers the phone in Nepali or English, talks to parents about admission, and hands the office a clean list of every inquiry. It does not take Saturdays off.</p>
-    <div class="pstats z-mid">
-      <span><strong>24/7</strong> answering</span>
-      <span><strong>2</strong> languages, Nepali first</span>
-      <span><strong>0</strong> calls lost</span>
+    <div class="tag">Introducing AdMitra · For educational institutions</div>
+    <div class="prodmark">Ad<span>Mitra</span></div>
+    <p style="font-family:'Fraunces',serif;font-size:1.25rem;color:var(--paper);margin:14px 0 6px">Conversations that create opportunities.</p>
+    <p>AdMitra is an AI-powered admissions phone assistant for educational institutions. It answers calls around the clock in Nepali and English, responds using verified school information, and captures every inquiry in structured records, reducing repetitive administrative work for the school office.</p>
+    <div class="stats">
+      <div class="st"><strong>24/7</strong><span>answering</span></div>
+      <div class="st"><strong>2</strong><span>languages, Nepali and English</span></div>
+      <div class="st"><strong>1st</strong><span>product from Nepal Ideas</span></div>
     </div>
-    <div class="cta-row">
-      <a class="btn crimson" href="/admitra">Explore AdMitra</a>
-      <a class="btn" style="background:var(--paper);color:var(--ink)" href="tel:+14256664025">Call the live demo: +1 (425) 666-4025</a>
-    </div>
-
-    <div class="player z-mid">
-      <div class="playrow">
-        <button class="playbtn" id="playBtn" type="button">▶ Play a sample call</button>
-        <audio id="callAudio" src="/admitra-demo-call.mp3" preload="metadata"></audio>
-        <div class="wave" id="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <span class="clock" id="clock">0:00</span>
-      </div>
-      <div class="transcript" id="transcript">
-        <div class="msg agent" data-start="0"><small>AdMitra, as the school</small>Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
-        <div class="msg caller" data-start="4"><small>Parent</small>Class 1 ma admission khulla chha?</div>
-        <div class="msg agent" data-start="8"><small>AdMitra</small>Chha, admission khulla chha. Bachcha ko naam ra tapai ko number dinus, school le pachhi samparka garchha.</div>
-      </div>
-      <p id="audioNote" style="display:none;margin-top:12px;font-size:.88rem;color:#9a8d7a">The recording is on its way. Try again in a moment.</p>
-      <div class="saved" id="saved"><span class="dotg"></span> Inquiry saved: Class 1, callback number noted. The office sees it in the morning list.</div>
-    </div>
+    <div class="cta-row"><a class="btn crimson" href="/admitra">Discover AdMitra</a><a class="btn" style="background:var(--paper);color:var(--ink)" href="tel:+14256664025">Call the live demo: +1 (425) 666-4025</a></div>
   </div>
 </section>
 
-
-<section id="about">
-  <div class="sec-head"><div class="kicker" style="color:var(--green)">About Nepal Ideas</div>
-  <h2>A small company in <em>Kathmandu.</em></h2>
-  <p>Nepal Ideas Pvt. Ltd. is a Kathmandu product company. We are small on purpose: the people who build the product are the people you talk to.</p></div>
-  <p style="color:var(--muted);line-height:1.65;margin-top:14px">Kathmandu, Nepal. Working with schools in Nepal, starting with admissions.</p>
+<section id="approach" class="reveal">
+  <div class="sec-head"><div class="kicker" style="color:var(--violet)">Our Approach</div>
+  <h2>From possibility <em>to impact.</em></h2></div>
+  <div class="timeline">
+    <div class="event" style="--era:var(--blue)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--blue)">STEP 1 · IMAGINE</div><h3>Imagine</h3><p>We start by questioning existing approaches, identifying overlooked problems, and exploring what technology can make possible.</p></div></div>
+    <div class="event" style="--era:var(--crimson)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--crimson)">STEP 2 · BUILD</div><h3>Build</h3><p>We combine engineering, artificial intelligence, and practical thinking to turn promising ideas into working products and solutions.</p></div></div>
+    <div class="event" style="--era:var(--green)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--green)">STEP 3 · SCALE</div><h3>Scale</h3><p>We design for growth, adaptability, and long-term value, creating technology that can evolve with the people and businesses it serves.</p></div></div>
+  </div>
 </section>
 
-<section id="contact">
-  <div class="darkcard">
+<section id="contact" class="reveal">
+  <div class="closing">
     <img class="logoimg inv" src="/nepalideas-logo-final-inverse.png" alt="nepalideas">
-    <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;margin:22px 0 8px">Talk to the company.</h3>
-    <p style="max-width:56ch">Questions about Nepal Ideas, or about AdMitra for your school? Write to us. A person replies.</p>
-    <div class="cta-row"><a class="btn crimson" href="mailto:hello@nepalideas.com">hello@nepalideas.com</a><a class="btn" style="background:var(--paper);color:var(--ink)" href="/admitra">See AdMitra instead</a></div>
+    <h3 style="margin-top:20px">Have a problem worth solving?<br><em>Let's explore what technology can make possible.</em></h3>
+    <p>Whether you are looking to integrate AI, automate a business process, develop a digital product, or explore a new idea, we would like to hear from you.</p>
+    <div class="cta-row"><a class="btn crimson" href="mailto:hello@nepalideas.com">Let's talk</a><a class="btn" style="background:var(--paper);color:var(--ink)" href="mailto:hello@nepalideas.com">hello@nepalideas.com</a></div>
   </div>
 </section>
 
 <footer>
   <div class="rule"></div>
   <p><strong style="color:var(--ink)">नेपालideas</strong> · Nepal Ideas Pvt. Ltd., Kathmandu, Nepal<br>
-  AdMitra, a product from Nepal Ideas. The Nepali AI voice agent for school admissions.<br>
+  Imagine. Build. Scale. Ideas engineered for impact.<br>
   © 2026 Nepal Ideas Pvt. Ltd. · <a href="#do">What we do</a> · <a href="/admitra">AdMitra</a> · <a href="#about">About</a></p>
 </footer>
 </div>
 
 <script is:inline>
-// scroll progress: the blue to crimson line at the very top
-var prog=document.getElementById('progress');
+var bar=document.getElementById('progress');
 addEventListener('scroll',function(){
-  var h=document.documentElement;
-  var max=h.scrollHeight-h.clientHeight;
-  prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+  var h=document.documentElement, max=h.scrollHeight-h.clientHeight;
+  bar.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
 },{passive:true});
-
-
-// reveal on scroll, the same gentle rise the Timeline uses
-document.querySelectorAll('section .sec-head, section .card, section .darkcard').forEach(function(el){el.classList.add('reveal');});
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-},{threshold:0.12});
+},{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
-
-// real call recording player: transcript lines follow the audio
-var btn=document.getElementById('playBtn'), wave=document.getElementById('wave'),
-    clock=document.getElementById('clock'), saved=document.getElementById('saved'),
-    audio=document.getElementById('callAudio'), note=document.getElementById('audioNote'),
-    msgs=Array.prototype.slice.call(document.querySelectorAll('#transcript .msg'));
-function fmt(sec){ sec=Math.max(0,Math.floor(sec||0)); return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2); }
-function syncLines(){
-  var t=audio.currentTime;
-  msgs.forEach(function(m){ m.classList.toggle('show', t>=parseFloat(m.getAttribute('data-start'))); });
-  clock.textContent=fmt(t);
-}
-audio.addEventListener('timeupdate',syncLines);
-audio.addEventListener('play',function(){ wave.classList.add('live'); btn.textContent='❚❚ Pause'; note.style.display='none'; });
-audio.addEventListener('pause',function(){ wave.classList.remove('live'); if(!audio.ended) btn.textContent='▶ Play the call'; });
-audio.addEventListener('ended',function(){
-  wave.classList.remove('live'); btn.textContent='↻ Play it again'; saved.classList.add('show'); syncLines();
-});
-audio.addEventListener('error',function(){ setReadMode(); },true);
-var audioFailed=false, readTimers=[], reading=false;
-function setReadMode(){ if(audioFailed) return; audioFailed=true; btn.textContent='\u25B6 Read a sample call'; }
-function stopRead(){ readTimers.forEach(function(t){clearTimeout(t);clearInterval(t);}); readTimers=[]; reading=false; wave.classList.remove('live'); }
-function startRead(){
-  stopRead(); reading=true; saved.classList.remove('show');
-  msgs.forEach(function(m){ m.classList.remove('show'); });
-  btn.textContent='\u25A0 Stop'; wave.classList.add('live');
-  var t0=Date.now();
-  var iv=setInterval(function(){ clock.textContent=fmt((Date.now()-t0)/1000); if(!reading) clearInterval(iv); },250);
-  readTimers.push(iv);
-  [0,2200,4400].forEach(function(d,i){ readTimers.push(setTimeout(function(){ msgs[i].classList.add('show'); },d)); });
-  readTimers.push(setTimeout(function(){ saved.classList.add('show'); btn.textContent='\u21BB Read it again'; wave.classList.remove('live'); reading=false; clearInterval(iv); },6200));
-}
-setTimeout(function(){ if(audio.readyState===0) setReadMode(); },1500);
-btn.addEventListener('click',function(){
-  if(audioFailed){ if(reading){ stopRead(); btn.textContent='\u25B6 Read a sample call'; } else { startRead(); } return; }
-  if(audio.readyState===0){ note.style.display='block'; return; }
-  if(audio.paused){ saved.classList.remove('show'); audio.play(); } else { audio.pause(); }
-});
-
-// 3D tilt prototype: fine pointers only, respects reduced motion
-(function(){
-  var card=document.querySelector('#admitra .darkcard');
-  if(!card) return;
-  var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!fine||calm) return;
-  var raf=null;
-  card.addEventListener('mousemove',function(e){
-    var r=card.getBoundingClientRect();
-    var x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-    card.style.setProperty('--mx',(x*100)+'%');
-    card.style.setProperty('--my',(y*100)+'%');
-    if(raf) return;
-    raf=requestAnimationFrame(function(){
-      raf=null;
-      card.classList.add('tilting');
-      card.style.transform='rotateY('+((x-.5)*7).toFixed(2)+'deg) rotateX('+((.5-y)*6).toFixed(2)+'deg)';
-    });
-  });
-  card.addEventListener('mouseleave',function(){
-    if(raf){cancelAnimationFrame(raf); raf=null;}
-    card.style.transform='';
-    setTimeout(function(){card.classList.remove('tilting');},150);
-  });
-})();
-
-
-
-// script flip: Nepal becomes नेपाल and back, colours flowing through both
-(function(){
-  var f=document.getElementById('flipWord'); if(!f) return;
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var parts=f.querySelectorAll('span'), i=0;
-  setInterval(function(){
-    parts[i].classList.remove('on'); i=(i+1)%parts.length; parts[i].classList.add('on');
-  },2600);
-})();
 </script>
 </body>
 </html>
