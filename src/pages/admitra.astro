@@ -78,6 +78,20 @@ h2 em{font-style:italic;color:var(--blue)}
 .msg.agent{background:#2a241d;color:#f3ecdd;border-bottom-left-radius:4px}
 .msg.caller{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
 .msg small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.msg{transition:opacity .45s ease}
+.transcript.live .msg{opacity:.32}
+.transcript.live .msg.show{opacity:1}
+.playrow{display:flex;align-items:center;gap:14px;margin-top:24px}
+.playbtn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:0;background:var(--crimson);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.playbtn svg{width:22px;height:22px;fill:#fff}
+.playmeta strong{display:block;font-size:1rem;color:var(--paper)}
+.playmeta span{color:#9a8d7a;font-size:.86rem;line-height:1.45;display:block}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums;color:#cfc5ae;font-size:.9rem;white-space:nowrap}
+.wave i{transform-origin:center}
+.wave.playing i{animation:wv .9s ease-in-out infinite alternate}
+.wave.playing i:nth-child(odd){animation-delay:.3s}
+.wave.playing i:nth-child(3n){animation-delay:.55s}
+@keyframes wv{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
 .timeline{position:relative;padding:10px 0 0;margin-top:10px}
 .timeline::before{content:'';position:absolute;top:0;bottom:0;left:19px;width:2px;background:var(--rail)}
 .event{position:relative;padding:12px 0 12px 52px}
@@ -129,12 +143,26 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
   <div class="callcard">
     <div class="tag">Live demo line · Answers as a school</div>
     <div class="callnum"><a href="tel:+14256664025">+1 (425) 666-4025</a></div>
-    <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:10px"></i></div>
+    <div class="wave" id="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:10px"></i></div>
     <p style="color:#cfc5ae;line-height:1.6;margin:6px 0 0">A US number for now. In production, AdMitra answers on your school's own Nepali number.</p>
-    <div class="transcript">
-      <div class="msg agent"><small>AdMitra, as the school</small>Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
-      <div class="msg caller"><small>Parent</small>Class 1 ko admission khulla chha? Fees kati ho?</div>
-      <div class="msg agent"><small>AdMitra</small>Chha, admission khulla chha. Ma tapailai fees ra chahine kagajaat bare bataidinchu. Pahile tapai ko bachcha ko naam ra tapai ko number note garchhu, school le pachhi samparka garchha.</div>
+    <div class="playrow">
+      <button class="playbtn" id="playBtn" aria-label="Play the sample call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <div class="playmeta"><strong>Hear a sample call</strong><span>A staged sample, recorded for this page. The school, the child, and the number are fictional.</span></div>
+      <span class="clock" id="clock">0:00 / 1:19</span>
+    </div>
+    <audio id="demoAudio" src="/admitra-demo-call.mp3" preload="metadata"></audio>
+    <div class="transcript" id="transcript">
+      <div class="msg agent" data-start="0"><small>AdMitra, as the school</small>Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
+      <div class="msg caller" data-start="6.21"><small>Parent</small>Namaste. Mero chhora ko lagi Class 1 ma admission bare bujhna chaheko. Admission khulla chha?</div>
+      <div class="msg agent" data-start="13.3"><small>AdMitra</small>Chha, Class 1 ko admission khulla chha. Bachcha ko umer kati bhayo?</div>
+      <div class="msg caller" data-start="18.79"><small>Parent</small>U paanch barsa ko bhayo. Fees kati ho? Ani ke ke kagajaat chahinchha?</div>
+      <div class="msg agent" data-start="24.12"><small>AdMitra</small>Class 1 ko admission fee pandhra hajar rupaiya ho, ra monthly fee chaar hajar paanch saya rupaiya. Kagajaat ma bachcha ko janma darta ko pratilipi ra dui wata photo chahinchha.</div>
+      <div class="msg caller" data-start="36.89"><small>Parent</small>Hunchha. Ma bholi school aayera herna sakchhu?</div>
+      <div class="msg agent" data-start="41.1"><small>AdMitra</small>Abasya saknuhunchha. Ma tapai ko bhraman ko anurodh note garchhu, school le samaya confirm garchha. Tyasko lagi bachcha ko naam ra tapai ko samparka number dinus.</div>
+      <div class="msg caller" data-start="52.43"><small>Parent</small>Bachcha ko naam Aarav Sharma ho. Mero number 98012345678.</div>
+      <div class="msg agent" data-start="62.24"><small>AdMitra</small>Dhanyabad. Aarav Sharma ko admission sodhpuchh note garen. School le bholi bihan tapailai samparka garchha. Aru kehi sodhna chahanuhunchha?</div>
+      <div class="msg caller" data-start="71.81"><small>Parent</small>Chhaina, dhanyabad.</div>
+      <div class="msg agent" data-start="73.86"><small>AdMitra</small>Tapailai pani dhanyabad. ABC School ma phone garnubhayeko ma dhanyabad. Namaste.</div>
     </div>
   </div>
 </section>
@@ -217,5 +245,28 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
   © 2026 Nepal Ideas Pvt. Ltd. · <a href="/">Company home</a> · <a href="#demo">Demo</a> · <a href="#pricing">Pricing</a></p>
 </footer>
 </div>
+<script is:inline>
+(function(){
+  var audio=document.getElementById('demoAudio');
+  var btn=document.getElementById('playBtn');
+  var clock=document.getElementById('clock');
+  var wave=document.getElementById('wave');
+  var tr=document.getElementById('transcript');
+  var msgs=tr.querySelectorAll('.msg');
+  var iconPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  var iconPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  btn.addEventListener('click',function(){ if(audio.paused){audio.play();}else{audio.pause();} });
+  audio.addEventListener('play',function(){btn.innerHTML=iconPause;btn.setAttribute('aria-label','Pause the sample call');wave.classList.add('playing');tr.classList.add('live');});
+  audio.addEventListener('pause',function(){btn.innerHTML=iconPlay;btn.setAttribute('aria-label','Play the sample call');wave.classList.remove('playing');});
+  audio.addEventListener('ended',function(){btn.innerHTML=iconPlay;wave.classList.remove('playing');msgs.forEach(function(m){m.classList.add('show');});});
+  audio.addEventListener('loadedmetadata',function(){clock.textContent='0:00 / '+fmt(audio.duration);});
+  audio.addEventListener('timeupdate',function(){
+    clock.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+    var t=audio.currentTime;
+    msgs.forEach(function(m){ if(parseFloat(m.getAttribute('data-start'))<=t+0.05){m.classList.add('show');} });
+  });
+})();
+</script>
 </body>
 </html>

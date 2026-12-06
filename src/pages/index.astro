@@ -65,6 +65,15 @@ h2 em{font-style:italic;color:var(--blue)}
 .prodmark{font-family:'Fraunces',serif;font-size:clamp(2.2rem,6vw,3.4rem);font-weight:900;line-height:1}
 .prodmark span{color:var(--crimson);font-style:italic}
 .darkcard p{color:#cfc5ae;line-height:1.65;max-width:60ch}
+.sample{margin-top:24px;border-top:1px solid #38312a;padding-top:20px}
+.sample-row{display:flex;align-items:center;gap:14px}
+.pbtn{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:0;background:var(--crimson);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pbtn svg{width:20px;height:20px;fill:#fff}
+.sample strong{display:block;color:var(--paper);font-size:1rem}
+.sample .dur{color:#9a8d7a;font-size:.86rem}
+.hclock{margin-left:auto;color:#9a8d7a;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{color:#cfc5ae;line-height:1.55;margin:12px 0 0;min-height:1.55em;max-width:62ch}
+.cap b{color:var(--paper)}
 .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:20px}
 .stats .st strong{font-family:'Fraunces',serif;font-size:1.5rem;display:block;color:var(--paper)}
 .stats .st span{color:#9a8d7a;font-size:.9rem}
@@ -147,6 +156,15 @@ footer a{color:var(--blue);font-weight:600;text-decoration:none}
       <div class="st"><strong>1st</strong><span>product from Nepal Ideas</span></div>
     </div>
     <div class="cta-row"><a class="btn crimson" href="/admitra">Discover AdMitra</a><a class="btn" style="background:var(--paper);color:var(--ink)" href="tel:+14256664025">Call the live demo: +1 (425) 666-4025</a></div>
+    <div class="sample">
+      <div class="sample-row">
+        <button class="pbtn" id="hPlay" aria-label="Play the sample call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+        <div><strong>Hear a sample call</strong><span class="dur">A staged sample, recorded for this site. Fictional school, child, and number.</span></div>
+        <span class="hclock" id="hClock">0:00 / 1:19</span>
+      </div>
+      <p class="cap" id="hCap">A parent calls about Class 1 admission. AdMitra answers, in Nepali.</p>
+      <audio id="hAudio" src="/admitra-demo-call.mp3" preload="metadata"></audio>
+    </div>
   </div>
 </section>
 
@@ -187,6 +205,40 @@ var io=new IntersectionObserver(function(es){
   es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
 },{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+(function(){
+  var audio=document.getElementById('hAudio');
+  var btn=document.getElementById('hPlay');
+  var cap=document.getElementById('hCap');
+  var clock=document.getElementById('hClock');
+  if(!audio||!btn){return;}
+  var iconPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  var iconPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  var lines=[
+    [0,'AdMitra','Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?'],
+    [6.21,'Parent','Namaste. Mero chhora ko lagi Class 1 ma admission bare bujhna chaheko. Admission khulla chha?'],
+    [13.3,'AdMitra','Chha, Class 1 ko admission khulla chha. Bachcha ko umer kati bhayo?'],
+    [18.79,'Parent','U paanch barsa ko bhayo. Fees kati ho? Ani ke ke kagajaat chahinchha?'],
+    [24.12,'AdMitra','Class 1 ko admission fee pandhra hajar rupaiya ho, ra monthly fee chaar hajar paanch saya rupaiya. Kagajaat ma bachcha ko janma darta ko pratilipi ra dui wata photo chahinchha.'],
+    [36.89,'Parent','Hunchha. Ma bholi school aayera herna sakchhu?'],
+    [41.1,'AdMitra','Abasya saknuhunchha. Ma tapai ko bhraman ko anurodh note garchhu, school le samaya confirm garchha. Tyasko lagi bachcha ko naam ra tapai ko samparka number dinus.'],
+    [52.43,'Parent','Bachcha ko naam Aarav Sharma ho. Mero number 98012345678.'],
+    [62.24,'AdMitra','Dhanyabad. Aarav Sharma ko admission sodhpuchh note garen. School le bholi bihan tapailai samparka garchha. Aru kehi sodhna chahanuhunchha?'],
+    [71.81,'Parent','Chhaina, dhanyabad.'],
+    [73.86,'AdMitra','Tapailai pani dhanyabad. ABC School ma phone garnubhayeko ma dhanyabad. Namaste.']
+  ];
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
+  btn.addEventListener('click',function(){ if(audio.paused){audio.play();}else{audio.pause();} });
+  audio.addEventListener('play',function(){btn.innerHTML=iconPause;btn.setAttribute('aria-label','Pause the sample call');});
+  audio.addEventListener('pause',function(){btn.innerHTML=iconPlay;btn.setAttribute('aria-label','Play the sample call');});
+  audio.addEventListener('loadedmetadata',function(){clock.textContent='0:00 / '+fmt(audio.duration);});
+  audio.addEventListener('ended',function(){btn.innerHTML=iconPlay;cap.innerHTML='<b>Inquiry captured:</b> Aarav Sharma, Class 1. Visit requested, school to confirm.';});
+  audio.addEventListener('timeupdate',function(){
+    clock.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
+    var t=audio.currentTime, cur=lines[0];
+    for(var i=0;i<lines.length;i++){ if(lines[i][0]<=t+0.05){cur=lines[i];} }
+    cap.innerHTML='<b>'+cur[1]+':</b> '+cur[2];
+  });
+})();
 </script>
 </body>
 </html>
