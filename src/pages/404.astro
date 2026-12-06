@@ -1,22 +1,45 @@
----
-// main layout
-import BaseLayout from "@layouts/BaseLayout.astro";
-
-// components
-import Button from "@components/Button/Button.astro";
----
-
-<BaseLayout title="404" description="Error 404 page not found." noindex={true}>
-  <section class="site-container pt-36 text-center md:pt-44">
-    <div class="mx-auto max-w-xl px-4 text-center">
-      <h1 class="h1">Page not found!</h1>
-      <p class="description mt-4">
-        Apologies, one of our links must have broken. Please try again or go
-        back to the homepage.
-      </p>
-      <div class="mt-8 flex justify-center">
-        <Button variant="primary" href="/">Go to homepage</Button>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Nepal Ideas</title>
+<meta name="description" content="This page does not exist. Nepal Ideas does.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/nepalideas-logo-final.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#faf6ef;--ink:#1b1712;--muted:#6f6455;--line:#e7ddcb;--blue:#003893;--crimson:#c8102e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.nav{padding:14px 0;border-bottom:1px solid var(--line)}
+.logoimg{height:38px;width:auto;display:block}
+main{padding:90px 0 40px;max-width:640px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--crimson)}
+h1{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:900;font-size:clamp(2.4rem,7vw,4rem);line-height:1.02;margin:10px 0 14px}
+h1 em{font-style:italic;color:var(--blue)}
+p{color:var(--muted);line-height:1.65}
+.rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin:26px 0;width:180px}
+.btn{display:inline-block;background:var(--crimson);color:#fff;border-radius:999px;padding:12px 24px;font-weight:600;font-size:.95rem;text-decoration:none;margin-right:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:70px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><img class="logoimg" src="/nepalideas-logo-final.png" alt="nepalideas"></div>
+  <main>
+    <div class="kicker">404 · Page not found</div>
+    <h1>This page took<br>a <em>wrong turn.</em></h1>
+    <p>The page you are looking for does not exist. It may have moved, or it may never have been built. Either way, the company is real and the product answers phones.</p>
+    <div class="rule"></div>
+    <a class="btn" href="/">Go to the homepage</a>
+    <a class="btn ghost" href="/admitra">Meet AdMitra instead</a>
+  </main>
+  <footer>© 2026 Nepal Ideas Pvt. Ltd. · Kathmandu, Nepal</footer>
+</div>
+</body>
+</html>

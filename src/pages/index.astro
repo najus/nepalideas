@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nepalideas.com · Website Design · Nepal Ideas</title>
-<meta name="description" content="nepalideas is a Nepali product company in Kathmandu. We build software that speaks Nepal's language first. Our product AdMitra is the Nepali AI voice agent for school admissions.">
+<title>Nepal Ideas · Ideas from Nepal, made for Nepal</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/nepalideas-logo-final.png">
+<meta name="description" content="Nepal Ideas is a product company in Kathmandu, building software in Nepali first. Our product AdMitra is the Nepali AI voice agent for school admissions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,900&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -186,7 +188,7 @@ section#admitra{perspective:1400px}
   <div class="darkcard">
     <div class="tag">Our product · For schools</div>
     <div class="prodmark z-deep">Ad<span class="mitra">Mitra</span></div>
-    <p class="z-soft" style="max-width:58ch;margin-top:14px">AdMitra, a product from Nepal Ideas, is a Nepali AI voice agent for school admissions. When a school's staff cannot pick up, AdMitra answers the phone in Nepali or English, talks to parents about admission, and hands the office a clean list of every inquiry.</p>
+    <p class="z-soft" style="max-width:58ch;margin-top:14px">AdMitra, a product from Nepal Ideas, is a Nepali AI voice agent for school admissions. When a school's staff cannot pick up, AdMitra answers the phone in Nepali or English, talks to parents about admission, and hands the office a clean list of every inquiry. It does not take Saturdays off.</p>
     <div class="pstats z-mid">
       <span><strong>24/7</strong> answering</span>
       <span><strong>2</strong> languages, Nepali first</span>
@@ -205,11 +207,11 @@ section#admitra{perspective:1400px}
         <span class="clock" id="clock">0:00</span>
       </div>
       <div class="transcript" id="transcript">
-        <div class="msg agent" data-start="0"><small>AdMitra, as the school</small>Namaste, Rai School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
+        <div class="msg agent" data-start="0"><small>AdMitra, as the school</small>Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
         <div class="msg caller" data-start="4"><small>Parent</small>Class 1 ma admission khulla chha?</div>
         <div class="msg agent" data-start="8"><small>AdMitra</small>Chha, admission khulla chha. Bachcha ko naam ra tapai ko number dinus, school le pachhi samparka garchha.</div>
       </div>
-      <p id="audioNote" style="display:none;margin-top:12px;font-size:.88rem;color:#9a8d7a">The demo recording has not been added yet.</p>
+      <p id="audioNote" style="display:none;margin-top:12px;font-size:.88rem;color:#9a8d7a">The recording is on its way. Try again in a moment.</p>
       <div class="saved" id="saved"><span class="dotg"></span> Inquiry saved: Class 1, callback number noted. The office sees it in the morning list.</div>
     </div>
   </div>
@@ -220,7 +222,7 @@ section#admitra{perspective:1400px}
   <div class="sec-head"><div class="kicker" style="color:var(--green)">About Nepal Ideas</div>
   <h2>A small company in <em>Kathmandu.</em></h2>
   <p>Nepal Ideas Pvt. Ltd. is a Kathmandu product company. We are small on purpose: the people who build the product are the people you talk to.</p></div>
-  <p style="color:var(--muted);line-height:1.65;margin-top:14px">Kathmandu, Nepal. Working with schools across Nepal, starting with admissions.</p>
+  <p style="color:var(--muted);line-height:1.65;margin-top:14px">Kathmandu, Nepal. Working with schools in Nepal, starting with admissions.</p>
 </section>
 
 <section id="contact">
@@ -274,8 +276,23 @@ audio.addEventListener('pause',function(){ wave.classList.remove('live'); if(!au
 audio.addEventListener('ended',function(){
   wave.classList.remove('live'); btn.textContent='↻ Play it again'; saved.classList.add('show'); syncLines();
 });
-audio.addEventListener('error',function(){ note.style.display='block'; },true);
+audio.addEventListener('error',function(){ setReadMode(); },true);
+var audioFailed=false, readTimers=[], reading=false;
+function setReadMode(){ if(audioFailed) return; audioFailed=true; btn.textContent='\u25B6 Read a sample call'; }
+function stopRead(){ readTimers.forEach(function(t){clearTimeout(t);clearInterval(t);}); readTimers=[]; reading=false; wave.classList.remove('live'); }
+function startRead(){
+  stopRead(); reading=true; saved.classList.remove('show');
+  msgs.forEach(function(m){ m.classList.remove('show'); });
+  btn.textContent='\u25A0 Stop'; wave.classList.add('live');
+  var t0=Date.now();
+  var iv=setInterval(function(){ clock.textContent=fmt((Date.now()-t0)/1000); if(!reading) clearInterval(iv); },250);
+  readTimers.push(iv);
+  [0,2200,4400].forEach(function(d,i){ readTimers.push(setTimeout(function(){ msgs[i].classList.add('show'); },d)); });
+  readTimers.push(setTimeout(function(){ saved.classList.add('show'); btn.textContent='\u21BB Read it again'; wave.classList.remove('live'); reading=false; clearInterval(iv); },6200));
+}
+setTimeout(function(){ if(audio.readyState===0) setReadMode(); },1500);
 btn.addEventListener('click',function(){
+  if(audioFailed){ if(reading){ stopRead(); btn.textContent='\u25B6 Read a sample call'; } else { startRead(); } return; }
   if(audio.readyState===0){ note.style.display='block'; return; }
   if(audio.paused){ saved.classList.remove('show'); audio.play(); } else { audio.pause(); }
 });
