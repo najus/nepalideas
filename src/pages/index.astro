@@ -221,24 +221,24 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
   var iconPlay='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
   var iconPause='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
   var lines=[
-    [0,'AdMitra','Namaste, ABC School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?'],
-    [6.21,'Parent','Namaste. Mero chhora ko lagi Class 1 ma admission bare bujhna chaheko. Admission khulla chha?'],
-    [13.3,'AdMitra','Chha, Class 1 ko admission khulla chha. Bachcha ko umer kati bhayo?'],
-    [18.79,'Parent','U paanch barsa ko bhayo. Fees kati ho? Ani ke ke kagajaat chahinchha?'],
-    [24.12,'AdMitra','Class 1 ko admission fee pandhra hajar rupaiya ho, ra monthly fee chaar hajar paanch saya rupaiya. Kagajaat ma bachcha ko janma darta ko pratilipi ra dui wata photo chahinchha.'],
-    [36.89,'Parent','Hunchha. Ma bholi school aayera herna sakchhu?'],
-    [41.1,'AdMitra','Abasya saknuhunchha. Ma tapai ko bhraman ko anurodh note garchhu, school le samaya confirm garchha. Tyasko lagi bachcha ko naam ra tapai ko samparka number dinus.'],
-    [52.43,'Parent','Bachcha ko naam Aarav Sharma ho. Mero number 98012345678.'],
-    [62.24,'AdMitra','Dhanyabad. Aarav Sharma ko admission sodhpuchh note garen. School le bholi bihan tapailai samparka garchha. Aru kehi sodhna chahanuhunchha?'],
-    [71.81,'Parent','Chhaina, dhanyabad.'],
-    [73.86,'AdMitra','Tapailai pani dhanyabad. ABC School ma phone garnubhayeko ma dhanyabad. Namaste.']
+    [0,'एडमित्र','नमस्ते, एबीसी स्कूलमा स्वागत छ। म तपाईंलाई कसरी सहयोग गर्न सक्छु?'],
+    [6.21,'अभिभावक','नमस्ते। मेरो छोराको लागि कक्षा एकमा भर्नाको बारेमा बुझ्न चाहेको। भर्ना खुला छ?'],
+    [13.3,'एडमित्र','छ, कक्षा एकको भर्ना खुला छ। बच्चाको उमेर कति भयो?'],
+    [18.79,'अभिभावक','ऊ पाँच वर्षको भयो। शुल्क कति हो? अनि के के कागजात चाहिन्छ?'],
+    [24.12,'एडमित्र','कक्षा एकको भर्ना शुल्क पन्ध्र हजार रुपैयाँ हो, र मासिक शुल्क चार हजार पाँच सय रुपैयाँ। कागजातमा बच्चाको जन्म दर्ताको प्रतिलिपि र दुई वटा फोटो चाहिन्छ।'],
+    [36.89,'अभिभावक','हुन्छ। म भोलि विद्यालय आएर हेर्न सक्छु?'],
+    [41.1,'एडमित्र','अवश्य सक्नुहुन्छ। म तपाईंको भ्रमणको अनुरोध नोट गर्छु, विद्यालयले समय कन्फर्म गर्छ। त्यसको लागि बच्चाको नाम र तपाईंको सम्पर्क नम्बर दिनुहोस्।'],
+    [52.43,'अभिभावक','बच्चाको नाम आरभ शर्मा हो। मेरो नम्बर ९८०१२३४५६७८।'],
+    [62.24,'एडमित्र','धन्यवाद। आरभ शर्माको भर्ना सोधपुछ नोट गरें। विद्यालयले भोलि बिहान तपाईंलाई सम्पर्क गर्छ। अरू केही सोध्न चाहनुहुन्छ?'],
+    [71.81,'अभिभावक','छैन, धन्यवाद।'],
+    [73.86,'एडमित्र','तपाईंलाई पनि धन्यवाद। एबीसी स्कूलमा फोन गर्नुभएकोमा धन्यवाद। नमस्ते।']
   ];
   function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);}
   btn.addEventListener('click',function(){ if(audio.paused){audio.play();}else{audio.pause();} });
   audio.addEventListener('play',function(){btn.innerHTML=iconPause;btn.setAttribute('aria-label','Pause the sample call');});
   audio.addEventListener('pause',function(){btn.innerHTML=iconPlay;btn.setAttribute('aria-label','Play the sample call');});
   audio.addEventListener('loadedmetadata',function(){clock.textContent='0:00 / '+fmt(audio.duration);});
-  audio.addEventListener('ended',function(){btn.innerHTML=iconPlay;cap.innerHTML='<b>Inquiry captured:</b> Aarav Sharma, Class 1. Visit requested, school to confirm.';});
+  audio.addEventListener('ended',function(){btn.innerHTML=iconPlay;cap.innerHTML='<b>सोधपुछ नोट गरियो:</b> आरभ शर्मा, कक्षा एक। भ्रमणको अनुरोध, विद्यालयले समय कन्फर्म गर्छ।';});
   audio.addEventListener('timeupdate',function(){
     clock.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration);
     var t=audio.currentTime, cur=lines[0];
