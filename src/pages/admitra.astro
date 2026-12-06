@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdMitra · A product from Nepal Ideas · nepalideas.com/admitra</title>
+<meta name="description" content="AdMitra, a product from Nepal Ideas, is the Nepali AI voice agent for school admissions. Every admission call answered, in Nepali and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,900&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf6ef; --card:#fffdf8; --ink:#1b1712; --muted:#6f6455; --faint:#9a8d7a;
+  --line:#e7ddcb; --rail:#ddd2bd;
+  --blue:#003893; --crimson:#c8102e; --bronze:#8c6a1f; --violet:#6d4c9f; --green:#0e7a5f;
+  --shadow:0 10px 30px rgba(27,23,18,.08), 0 2px 6px rgba(27,23,18,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--crimson));z-index:60}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1060px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem;font-weight:600}
+.links a{color:var(--muted);text-decoration:none}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 20px;font-weight:600;font-size:.92rem;text-decoration:none}
+.btn.crimson{background:var(--crimson);color:#fff}
+.links a.btn{color:var(--paper)}
+.links a.btn.crimson{color:#fff}
+.btn.ghostbtn{background:transparent;color:var(--ink);border:1px solid var(--line)}
+@media(max-width:820px){.links a:not(.btn){display:none}}
+.wm{position:relative;display:inline-block;line-height:1;white-space:nowrap;color:var(--ink);font-size:30px}
+.wm .np{font-family:'Noto Sans Devanagari',sans-serif;font-weight:800;font-size:.94em}
+.wm .en{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-.035em;position:relative}
+.logoimg{height:38px;width:auto;display:block}
+.wm .en .bar{position:absolute;left:-.10em;right:-.04em;top:.274em;height:.111em;background:currentColor;z-index:2}
+.i-wrap{position:relative;display:inline-block;margin:0 .085em 0 .055em}
+.i-stem{display:block;width:.105em;height:.52em;background:currentColor}
+.i-dot{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + .29em);width:.155em;height:.155em;background:var(--crimson);z-index:3}
+.hero{padding:28px 0 8px}
+.overline{margin:46px 0 10px;color:var(--crimson);font-weight:700;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none}
+h1{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:900;font-size:clamp(2.9rem,8.5vw,5.6rem);line-height:.98;letter-spacing:-.015em;margin:0}
+h1 em{font-style:italic;color:var(--blue)}
+.lede{font-size:clamp(1.02rem,2.2vw,1.25rem);line-height:1.6;color:var(--muted);max-width:58ch;margin:20px 0 0}
+.lede strong{color:var(--ink)}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta-row .btn{padding:13px 24px;font-size:.98rem}
+.stats{display:flex;gap:10px;align-items:baseline;margin-top:26px;color:var(--muted);font-size:.95rem;flex-wrap:wrap}
+.stats strong{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--ink)}
+section{padding:52px 0 6px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h2{font-family:'Fraunces','Noto Sans Devanagari',serif;font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);margin:6px 0 8px;line-height:1.12}
+h2 em{font-style:italic;color:var(--blue)}
+.sec-head p{color:var(--muted);line-height:1.6;max-width:62ch;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px;position:relative;overflow:hidden;margin-top:18px}
+.card .ghost{position:absolute;top:2px;right:14px;font-family:'Fraunces',serif;font-weight:900;font-size:4.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.2px var(--line);pointer-events:none;user-select:none}
+.card h3{font-family:'Fraunces',serif;font-size:1.35rem;margin:0 0 8px}
+.card p,.card li{color:var(--muted);line-height:1.65;font-size:.97rem}
+.card ul{margin:8px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.rule{height:3px;background:linear-gradient(90deg,var(--blue),var(--crimson));border-radius:2px;margin:22px 0}
+.callcard{background:var(--ink);color:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 32px;margin-top:18px;position:relative;overflow:hidden}
+.callcard .tag{color:#9a8d7a}
+.callnum{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.9rem,5.5vw,3.2rem)}
+.callnum a{color:var(--paper);text-decoration:none}
+.wave{display:flex;gap:4px;align-items:center;height:34px;margin:16px 0 4px}
+.wave i{display:block;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--blue),var(--crimson))}
+.transcript{margin-top:20px;border-top:1px solid #38312a;padding-top:18px;display:grid;gap:12px}
+.msg{max-width:88%;padding:12px 16px;border-radius:14px;line-height:1.55;font-size:.95rem}
+.msg.agent{background:#2a241d;color:#f3ecdd;border-bottom-left-radius:4px}
+.msg.caller{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.timeline{position:relative;padding:10px 0 0;margin-top:10px}
+.timeline::before{content:'';position:absolute;top:0;bottom:0;left:19px;width:2px;background:var(--rail)}
+.event{position:relative;padding:12px 0 12px 52px}
+.event .dot{position:absolute;left:12px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3.5px solid var(--era,#888);z-index:2}
+.event .card{margin-top:0}
+.dates{font-size:.84rem;font-weight:600;letter-spacing:.02em}
+table{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:10px}
+th{text-align:left;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+td:first-child{color:var(--ink);font-weight:600}
+.pillstat{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700}
+.st-new{background:#e3efe9;color:var(--green)} .st-visit{background:#e4e9f7;color:var(--blue)} .st-cb{background:#f7e8e4;color:var(--crimson)}
+.faq{border-top:1px solid var(--line);padding:18px 0}
+.faq:first-of-type{border-top:0}
+.faq h3{font-family:'Fraunces',serif;font-size:1.2rem;margin:0 0 6px}
+.faq p{color:var(--muted);line-height:1.65;margin:0;max-width:64ch}
+footer{margin-top:80px;padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;line-height:1.7}
+footer a{color:var(--blue);font-weight:600;text-decoration:none}
+.designnote{background:#fff3d6;border:1px dashed var(--bronze);border-radius:14px;padding:14px 18px;color:#5c4a16;font-size:.9rem;line-height:1.55;margin-top:26px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav class="nav"><div class="nav-in">
+  <img class="logoimg" src="/nepalideas-logo-final.png" alt="nepalideas">
+  <div class="links">
+    <a href="/">Company home</a><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#schools">For schools</a><a href="#pricing">Pricing</a>
+    <a class="btn crimson" href="#contact">Talk to us</a>
+  </div>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <p class="overline">AdMitra · A product from Nepal Ideas · For schools</p>
+  <h1>Every admission call,<br><em>answered.</em></h1>
+  <p class="lede">AdMitra is a Nepali AI voice agent for school admissions. When your staff cannot pick up, AdMitra answers in Nepali or English, talks to parents about admission, and hands your office a clean list of every inquiry. <strong>No call is ever lost.</strong></p>
+  <div class="cta-row">
+    <a class="btn crimson" href="#demo">Hear the demo</a>
+    <a class="btn ghostbtn" href="#how">How it works</a>
+  </div>
+  <div class="stats"><span><strong>24/7</strong> answering</span><span>·</span><span><strong>2</strong> languages, Nepali first</span><span>·</span><span><strong>0</strong> calls lost</span></div>
+</header>
+
+<section id="demo">
+  <div class="sec-head"><div class="kicker" style="color:var(--crimson)">The Demo</div>
+  <h2>Do not take our word for it. <em>Call it.</em></h2>
+  <p>AdMitra is live on a demo line, answering as a school. Ring it, ask about admission, fees, or documents, in Nepali or English, and hear exactly what a parent hears.</p></div>
+  <div class="callcard">
+    <div class="tag">Live demo line · Answers as a school</div>
+    <div class="callnum"><a href="tel:+14256664025">+1 (425) 666-4025</a></div>
+    <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:34px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:12px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:10px"></i></div>
+    <p style="color:#cfc5ae;line-height:1.6;margin:6px 0 0">A US number for now. In production, AdMitra answers on your school's own Nepali number.</p>
+    <div class="transcript">
+      <div class="msg agent"><small>AdMitra, as the school</small>Namaste, Rai School ma swagat chha. Ma tapailai kasari sahayog garna sakchhu?</div>
+      <div class="msg caller"><small>Parent</small>Class 1 ko admission khulla chha? Fees kati ho?</div>
+      <div class="msg agent"><small>AdMitra</small>Chha, admission khulla chha. Ma tapailai fees ra chahine kagajaat bare bataidinchu. Pahile tapai ko bachcha ko naam ra tapai ko number note garchhu, school le pachhi samparka garchha.</div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="sec-head"><div class="kicker" style="color:var(--blue)">How It Works</div>
+  <h2>Humans first. AdMitra is the <em>safety net.</em></h2>
+  <p>AdMitra never replaces your people. It exists for the calls your people cannot take, and in admissions season those are the calls that decide your year.</p></div>
+  <div class="timeline">
+    <div class="event" style="--era:var(--blue)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--blue)">STEP 1 · SCHOOL HOURS</div><h3>Your staff answer first</h3><p>The phone rings in your office, exactly as it does today. AdMitra stays silent while a human can answer.</p></div></div>
+    <div class="event" style="--era:var(--crimson)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--crimson)">STEP 2 · MISSED, BUSY, OR AFTER HOURS</div><h3>AdMitra picks up, as your school</h3><p>It greets the caller in their language, answers from your school's own approved information (fees, documents, deadlines, transport), and books school visits.</p></div></div>
+    <div class="event" style="--era:var(--bronze)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--bronze)">STEP 3 · DURING THE CALL</div><h3>Every inquiry is captured</h3><p>Parent's name, phone number, class applied for, what they asked, what they were told. Nothing is invented. If AdMitra does not know, it says so and promises a callback.</p></div></div>
+    <div class="event" style="--era:var(--green)"><span class="dot"></span><div class="card"><div class="dates" style="color:var(--green)">STEP 4 · NEXT MORNING</div><h3>Your office gets the list</h3><p>A clean dashboard of inquiries, ready to follow up. See the sample below.</p></div></div>
+  </div>
+</section>
+
+<section id="schools">
+  <div class="sec-head"><div class="kicker" style="color:var(--bronze)">For Schools</div>
+  <h2>What AdMitra can talk about</h2>
+  <p>Only your school's facts, in your school's words. You approve every answer before AdMitra goes live on your line.</p></div>
+  <div class="grid3">
+    <div class="card"><span class="ghost">1</span><div class="tag" style="color:var(--blue)">Admissions</div><h3>Open classes and deadlines</h3><p>Which classes are open, entry requirements, key dates in both AD and Bikram Sambat.</p></div>
+    <div class="card"><span class="ghost">2</span><div class="tag" style="color:var(--crimson)">Fees</div><h3>Fees, in your words</h3><p>Quotes your approved fee structure. Or, if you prefer, it takes the parent's number and lets your office quote. Your policy, your choice.</p></div>
+    <div class="card"><span class="ghost">3</span><div class="tag" style="color:var(--bronze)">Documents</div><h3>What to bring</h3><p>Birth certificate, photos, transfer certificate. The checklist, read out and repeated patiently.</p></div>
+    <div class="card"><span class="ghost">4</span><div class="tag" style="color:var(--violet)">Visits</div><h3>School visit booking</h3><p>Offers times, books the visit, and confirms it back to the parent before ending the call.</p></div>
+    <div class="card"><span class="ghost">5</span><div class="tag" style="color:var(--green)">Daily life</div><h3>Bus, meals, hours</h3><p>Routes, school hours, holidays. The small questions that fill an office phone all day.</p></div>
+    <div class="card"><span class="ghost">6</span><div class="tag" style="color:var(--blue)">Escalation</div><h3>When a human must talk</h3><p>Complaints, negotiations, anything sensitive. AdMitra takes a message and flags it for your staff first thing.</p></div>
+  </div>
+  <div class="card">
+    <div class="tag">The morning list · What your office sees</div>
+    <h3>Yesterday's inquiries</h3>
+    <table>
+      <tr><th>Parent</th><th>Class</th><th>Asked about</th><th>Status</th></tr>
+      <tr><td>Sunita Sharma</td><td>Class 1</td><td>Fees and documents</td><td><span class="pillstat st-new">New</span></td></tr>
+      <tr><td>Ramesh Karki</td><td>Class 6</td><td>Transfer and bus route</td><td><span class="pillstat st-visit">Visit booked, Fri 10 AM</span></td></tr>
+      <tr><td>Anita Gurung</td><td>Nursery</td><td>Fee quote requested</td><td><span class="pillstat st-cb">Callback promised</span></td></tr>
+    </table>
+    <p style="margin-top:14px">Sample data, shown as it appears in the school dashboard.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="sec-head"><div class="kicker" style="color:var(--violet)">Pricing</div>
+  <h2>One plan. Set up once, answered <em>for good.</em></h2>
+  <p>AdMitra is priced per school, per month, with call minutes included, so there are no per call surprises in admissions season. We quote it in a short call, because the right setup depends on your school's call volume and number.</p></div>
+  <div class="grid">
+    <div class="card"><div class="tag">Included</div><h3>Every school gets</h3><ul>
+      <li>Setup on your own school number, configured with your facts and your rules</li>
+      <li>Nepali and English answering, 24/7, with humans first routing</li>
+      <li>Inquiry dashboard for your office, with call recordings and transcripts</li>
+      <li>A monthly block of call minutes included. Extra minutes come in simple blocks</li></ul></div>
+    <div class="card"><div class="tag">The pilot</div><h3>Start with one season</h3><p>Most schools start with a pilot through one admissions season, on real calls, with their real parents. If the morning list does not earn its keep, you stop. The number and the data are yours.</p>
+    <p><a class="btn crimson" href="#contact" style="margin-top:8px">Ask about a pilot</a></p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><div class="kicker" style="color:var(--crimson)">Questions</div><h2>Asked by every school</h2></div>
+  <div class="card" style="padding-top:8px;padding-bottom:8px">
+    <div class="faq"><h3>Does AdMitra replace our office staff?</h3><p>No. Your staff answer first during school hours. AdMitra only picks up calls they miss, calls that come while the line is busy, and calls after hours.</p></div>
+    <div class="faq"><h3>Which number do parents call?</h3><p>Your school's own number. AdMitra sits behind it. Parents notice nothing except that someone always answers.</p></div>
+    <div class="faq"><h3>What if AdMitra does not know an answer?</h3><p>It says so, takes the parent's name and number, and flags it for your staff. It never guesses about fees, dates, or policy.</p></div>
+    <div class="faq"><h3>Can it really speak Nepali?</h3><p>Call the demo line above and judge for yourself. That is why it is there.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="callcard">
+    <div class="tag">AdMitra · A product from Nepal Ideas</div>
+    <h3 style="font-family:'Fraunces',serif;font-size:1.6rem;margin:0 0 8px">Put AdMitra on your school's phone.</h3>
+    <p style="color:#cfc5ae;line-height:1.65;max-width:56ch">Tell us your school's name and the number parents call. We will call you back, set up a short demo with your own school's facts, and quote the pilot.</p>
+    <div class="cta-row"><a class="btn crimson" href="mailto:hello@nepalideas.com">hello@nepalideas.com</a><a class="btn" style="background:var(--paper);color:var(--ink)" href="#demo">Or call the demo first</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="rule"></div>
+  <p><strong style="color:var(--ink)">नेपालideas</strong> · Nepal Ideas Pvt. Ltd., Kathmandu, Nepal<br>
+  AdMitra, a product from Nepal Ideas. The Nepali AI voice agent for school admissions.<br>
+  © 2026 Nepal Ideas Pvt. Ltd. · <a href="/">Company home</a> · <a href="#demo">Demo</a> · <a href="#pricing">Pricing</a></p>
+</footer>
+</div>
+</body>
+</html>
