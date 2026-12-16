@@ -216,32 +216,13 @@ a:focus-visible,button:focus-visible{outline:3px solid rgba(255,92,53,.45);outli
     </div>
   </div></section>
 
-  <section id="sample" style="padding-top:0"><div class="wrap"><div class="sample">
-    <div><div class="kicker">Hear AdMitra</div><h2>One admission call, start to finish.</h2><p>This staged sample uses a fictional school, child, and number. It shows the shape of a real AdMitra conversation: greeting, questions, documents, visit request, and contact capture.</p><div class="miniplayer"><button class="play" id="samplePlay" aria-label="Play sample call">▶</button><div class="track"><div class="fill" id="sampleFill"></div></div><span class="time" id="sampleTime" style="color:#d8cdb8">0:00 / 1:19</span></div><p style="font-size:.92rem">Demo call: <b style="color:#fff">+1 (425) 666-4025</b><br>“नमस्कार! म Yeti, Nepal Ideas को AI सहायक हुँ।” Nepal Ideas वा AdMitra बारे सोध्नुहोस्।</p></div>
-    <div class="transcript" id="transcript">
-      <div class="msg" data-start="0"><small>AdMitra, as the school</small>नमस्ते, एबीसी स्कूलमा स्वागत छ। म तपाईंलाई कसरी सहयोग गर्न सक्छु?</div>
-      <div class="msg parent" data-start="6.21"><small>Parent</small>मेरो छोराको लागि कक्षा एकमा भर्नाको बारेमा बुझ्न चाहेको। भर्ना खुला छ?</div>
-      <div class="msg" data-start="13.30"><small>AdMitra</small>छ, कक्षा एकको भर्ना खुला छ। बच्चाको उमेर कति भयो?</div>
-      <div class="msg parent" data-start="18.79"><small>Parent</small>छ वर्ष पुग्यो। शुल्क र चाहिने कागजातहरू के के हुन्?</div>
-      <div class="msg" data-start="24.12"><small>AdMitra</small>भर्ना शुल्क र मासिक शुल्कको जानकारी दिन्छु। जन्मदर्ता, अभिभावकको नागरिकता, र अघिल्लो विद्यालयको रिपोर्ट कार्ड चाहिन्छ।</div>
-      <div class="msg parent" data-start="41.10"><small>Parent</small>विद्यालय हेर्न आउन मिल्छ?</div>
-      <div class="msg" data-start="52.43"><small>AdMitra</small>मिल्छ। तपाईंको नाम र फोन नम्बर दिनुहोस्, कार्यालयले भ्रमणको समय कन्फर्म गर्नेछ।</div>
-    </div>
+  <section id="sample" style="padding-top:0"><div class="wrap"><div class="sample" style="grid-template-columns:1fr">
+    <div><div class="kicker">Hear Yeti</div><h2>Talk to Yeti.</h2><p>Call <b>+1 (425) 666-4025</b> and ask about Nepal Ideas or AdMitra in Nepali or English.</p><div style="margin:22px 0;padding:18px;border:1px solid rgba(255,255,255,.22);border-radius:18px;background:rgba(255,255,255,.06)"><div class="kicker">Yeti intro</div><p style="margin:6px 0 12px">“नमस्कार! म Yeti, तपाईंको AI सहायक हुँ।”</p><audio controls preload="metadata" src="/yeti-intro.mp3" style="width:100%"></audio></div><a class="btn red" href="tel:+14256664025">Call Yeti</a></div>
   </div></div></section>
 
   <section id="contact" style="padding-top:0"><div class="wrap"><div class="contact"><div class="contactin"><h2>Have a process that could work better?</h2><p>Tell us what you’re trying to solve. We’ll work with you to understand the challenge and explore what the right technology could make possible.</p><a class="btn red" href="mailto:contact@nepalideas.com">Start a Conversation</a></div></div></div></section>
   <img class="skyline" src="/nepal-heritage-skyline-clean.jpg" alt="Line illustration of Nepali temples, Boudhanath, mountains and heritage buildings">
 </main>
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;width:100%"><span>© Nepal Ideas Pvt. Ltd. All rights reserved.</span><span>Your technology partner, from idea to implementation.</span><span><a href="mailto:contact@nepalideas.com">contact@nepalideas.com</a></span></div></footer>
-<audio id="audio" src="https://nepalideas.com/admitra-demo-call.mp3" preload="metadata"></audio>
-<script>
-const audio=document.getElementById('audio');
-const controls=[['heroPlay','heroFill','heroTime'],['samplePlay','sampleFill','sampleTime']].map(([b,f,t])=>({b:document.getElementById(b),f:document.getElementById(f),t:document.getElementById(t)}));
-const msgs=[...document.querySelectorAll('.msg')];
-function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function sync(){const d=audio.duration||79.38;controls.forEach(c=>{c.b.textContent=audio.paused?'▶':'❚❚';c.f.style.width=(audio.currentTime/d*100)+'%';c.t.textContent=fmt(audio.currentTime)+' / '+fmt(d)});let active=null;msgs.forEach(m=>{if(audio.currentTime>=parseFloat(m.dataset.start))active=m});msgs.forEach(m=>m.classList.toggle('active',m===active))}
-controls.forEach(c=>c.b.addEventListener('click',()=>{audio.paused?audio.play():audio.pause()}));
-audio.addEventListener('timeupdate',sync);audio.addEventListener('play',sync);audio.addEventListener('pause',sync);audio.addEventListener('loadedmetadata',sync);sync();
-</script>
 </body>
 </html>
